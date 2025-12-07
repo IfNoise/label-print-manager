@@ -1,10 +1,10 @@
+require('dotenv').config()
 const express=require("express")
-const config=require("config")
 const mongoose = require('mongoose')
 const bodyParser = require('body-parser');
 const cors=require("cors")
 const path=require('path')
-const PORT=config.get("port")||4000
+const PORT=process.env.PORT||4000
 
 const app=express()
 
@@ -16,7 +16,7 @@ app.use('/api/printer',require('./routes/print.routes.js'))
 
 async function start(){
   try {
-    await mongoose.connect(config.get('mongodbUri'),{
+    await mongoose.connect(process.env.MONGODB_URI,{
       useNewUrlParser: true,
       useUnifiedTopology: true
     })
